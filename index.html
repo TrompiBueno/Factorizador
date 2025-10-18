@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factorizador</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 20px; }
+        input { width: 50px; padding: 5px; }
+        button { padding: 5px 10px; margin-left: 10px; cursor: pointer; }
+        #resultado { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Factorizador</h1>
+    <p>Introduce un número:</p>
+    <input type="number" id="numero" min="2" />
+    <button onclick="factorizarNumero()">Calcular</button>
+    <div id="resultado"></div>
+
+    <script>
+        function factorizacionPrimos(n) {
+            const primos = [];
+            let divisor = 2;
+            while (n >= 2) {
+                if (n % divisor === 0) {
+                    primos.push(divisor);
+                    n /= divisor;
+                } else {
+                    divisor++;
+                }
+            }
+            return primos;
+        }
+
+        function factorizacionString(primos) {
+            const cuenta = {};
+            primos.forEach(primo => {
+                cuenta[primo] = (cuenta[primo] || 0) + 1;
+            });
+            return Object.entries(cuenta).map(([key, value]) => value > 1 ? `${key}^${value}` : key).join(' x ');
+        }
+
+        function factorizarNumero() {
+            const numero = parseInt(document.getElementById('numero').value);
+            const primos = factorizacionPrimos(numero);
+            const resultado = factorizacionString(primos);
+            document.getElementById('resultado').innerText = `${numero} = ${resultado}`;
+        }
+    </script>
+</body>
+</html>
